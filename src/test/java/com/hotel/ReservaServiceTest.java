@@ -54,5 +54,12 @@ class ReservaServiceTest {
         verify(repository, never()).guardar(any());
     }
 
+    @Test
+    void test5_campoEnBlanco_muestraError() {
+        String r = service.registrar("", "Carlos", LocalDate.now().plusDays(1));
+        assertEquals("Debe ingresar los datos requeridos", r);
+        verify(repository, never()).guardar(any());
+    }
+
 
 }

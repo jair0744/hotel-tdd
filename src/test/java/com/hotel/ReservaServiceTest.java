@@ -40,6 +40,11 @@ class ReservaServiceTest {
         verify(repository, never()).guardar(any());
     }
 
-
+    @Test
+    void test3_nombreMenorACuatroLetras_muestraError() {
+        String r = service.registrar("101", "Ana", LocalDate.now().plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", r);
+        verify(repository, never()).guardar(any());
+    }
 
 }

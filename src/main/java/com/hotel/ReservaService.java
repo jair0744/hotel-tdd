@@ -11,8 +11,11 @@ public class ReservaService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fecha) {
-        return null; // aún sin implementar
+        if (!habitacion.matches("[123][0-9]{2}")) {
+            return "Ingrese una habitación valida";
+        }
+        repository.guardar(new Reserva(habitacion, cliente, fecha));
+        return "El registro ha sido exitoso";
     }
-
 
 }

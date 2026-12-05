@@ -33,4 +33,11 @@ class ReservaServiceTest {
         verify(repository).guardar(any(Reserva.class));
     }
 
+    @Test
+    void test2_habitacionInvalida_muestraError() {
+        String r = service.registrar("401", "Carlos", LocalDate.now().plusDays(1));
+        assertEquals("Ingrese una habitación valida", r);
+        verify(repository, never()).guardar(any());
+    }
+
 }

@@ -26,4 +26,11 @@ class ReservaServiceTest {
         service = new ReservaService(repository);
     }
 
+    @Test
+    void test1_datosValidos_registroExitoso() {
+        String r = service.registrar("101", "Carlos", LocalDate.now().plusDays(1));
+        assertEquals("El registro ha sido exitoso", r);
+        verify(repository).guardar(any(Reserva.class));
+    }
+
 }

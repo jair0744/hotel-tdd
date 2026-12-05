@@ -17,6 +17,9 @@ public class ReservaService {
         if (cliente.chars().filter(Character::isLetter).count() < 4) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+        if (!fecha.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
         repository.guardar(new Reserva(habitacion, cliente, fecha));
         return "El registro ha sido exitoso";
     }

@@ -47,4 +47,12 @@ class ReservaServiceTest {
         verify(repository, never()).guardar(any());
     }
 
+    @Test
+    void test4_fechaNoPosteriorAHoy_muestraError() {
+        String r = service.registrar("101", "Carlos", LocalDate.now());
+        assertEquals("Debe ingresar una fecha valida", r);
+        verify(repository, never()).guardar(any());
+    }
+
+
 }
